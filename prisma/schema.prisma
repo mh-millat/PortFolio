@@ -1,0 +1,128 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  name         String
+  slug         String   @unique
+  subtitle     String
+  description  String
+  technologies String[]
+  features     String[]
+  imageUrl     String?
+  liveUrl      String   @default("#")
+  githubUrl    String   @default("#")
+  featured     Boolean  @default(true)
+  published    Boolean  @default(true)
+  order        Int      @default(0)
+  metaTitle       String?
+  metaDescription String?
+  keywords        String[]
+  canonicalUrl    String?
+  ogTitle         String?
+  ogDescription   String?
+  ogImage         String?
+  twitterTitle    String?
+  twitterDescription String?
+  twitterImage    String?
+  jsonLd          Json?
+  sitemapInclude  Boolean @default(true)
+  sitemapPriority Float   @default(0.7)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Skill {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  category  String
+  icon      String?
+  order     Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Experience {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  role        String
+  organization String
+  location    String?
+  startDate   String
+  endDate     String
+  description String
+  highlights  String[] @default([])
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Education {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  institution String
+  period      String
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Profile {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  name            String
+  alternateName   String?
+  role            String
+  location        String
+  email           String
+  phone           String
+  portraitUrl     String?
+  resumeUrl       String?
+  githubUrl       String?
+  linkedinUrl     String?
+  instagramUrl    String?
+  twitterUrl      String?
+  stats           Json
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  email     String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model SeoSetting {
+  id               String  @id @default(auto()) @map("_id") @db.ObjectId
+  key              String  @unique
+  title            String?
+  description      String?
+  keywords         String[]
+  canonicalUrl     String?
+  ogTitle          String?
+  ogDescription    String?
+  ogImage          String?
+  twitterTitle     String?
+  twitterDescription String?
+  twitterImage     String?
+  robotsIndex      Boolean @default(true)
+  robotsFollow     Boolean @default(true)
+  sitemapInclude   Boolean @default(true)
+  sitemapPriority  Float   @default(1)
+  personJsonLd     Json?
+  customJsonLd     Json?
+  googleVerification String?
+  bingVerification   String?
+  updatedAt        DateTime @updatedAt
+}
