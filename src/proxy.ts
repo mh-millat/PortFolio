@@ -17,6 +17,7 @@ async function verifySignedCookie(value: string | undefined) {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (pathname === "/sitemap.xml" || pathname === "/robots.txt") return NextResponse.next();
   if (!pathname.startsWith("/admin") || pathname === "/admin/login") return NextResponse.next();
   const authenticated = await verifySignedCookie(request.cookies.get("portfolio_admin_session")?.value);
   if (!authenticated) {
@@ -28,5 +29,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/((?!sitemap\\.xml$|robots\\.txt$).*)"],
 };
