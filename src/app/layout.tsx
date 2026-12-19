@@ -4,7 +4,9 @@ import { Analytics } from "@vercel/analytics/react";
 import { getSeoSettings } from "@/lib/portfolio-data";
 import "./globals.css";
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://millat-portfolio.vercel.app").replace(/\/+$/, "");
+// const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://millat-portfolio.vercel.app").replace(/\/+$/, "");
+// লাইন ৭:
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://port-folio-mu-drab.vercel.app").replace(/\/+$/, "");
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -37,12 +39,23 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: title, template: "%s | Millat Sarker Himel" },
     description,
     keywords: ["Millat Sarker Himel", "Millat Sarker", "Himel", "full-stack developer", "React developer in Bangladesh", "Next.js developer", "Express", "MongoDB", "Prisma"],
+    // verification: {
+    //   google: seo?.googleVerification || process.env.GOOGLE_SITE_VERIFICATION,
+    //   other: (seo?.bingVerification || process.env.BING_SITE_VERIFICATION)
+    //     ? { "msvalidate.01": (seo?.bingVerification || process.env.BING_SITE_VERIFICATION) as string }
+    //     : undefined,
+    // },
+
     verification: {
-      google: seo?.googleVerification || process.env.GOOGLE_SITE_VERIFICATION,
+      google:
+        seo?.googleVerification ||
+        process.env.GOOGLE_SITE_VERIFICATION ||
+        "_fjspbDffFJqgnbDjm_fDmYOdF-a27RHSTMU-7xLmz4",
       other: (seo?.bingVerification || process.env.BING_SITE_VERIFICATION)
         ? { "msvalidate.01": (seo?.bingVerification || process.env.BING_SITE_VERIFICATION) as string }
         : undefined,
     },
+
     alternates: { canonical: "/" },
     robots: { index: seo?.robotsIndex !== false, follow: seo?.robotsFollow !== false },
     openGraph: {
