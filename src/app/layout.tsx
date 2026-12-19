@@ -4,9 +4,9 @@ import { Analytics } from "@vercel/analytics/react";
 import { getSeoSettings } from "@/lib/portfolio-data";
 import "./globals.css";
 
-// const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://millat-portfolio.vercel.app").replace(/\/+$/, "");
-// লাইন ৭:
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://port-folio-mu-drab.vercel.app").replace(/\/+$/, "");
+// const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://millatsarker.vercel.app").replace(/\/+$/, "");
+// à¦²à¦¾à¦‡à¦¨ à§­:
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://millatsarker.vercel.app").replace(/\/+$/, "");
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",

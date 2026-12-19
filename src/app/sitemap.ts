@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getProjects, getSeoSettings } from "@/lib/portfolio-data";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://port-folio-mu-drab.vercel.app";
+  const baseUrl = "https://millatsarker.vercel.app";
   let projects: Awaited<ReturnType<typeof getProjects>> = [];
   let seo: Awaited<ReturnType<typeof getSeoSettings>> = null;
 

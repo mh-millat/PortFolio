@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 export default async function robots(): Promise<MetadataRoute.Robots> {
-  const baseUrl = "https://port-folio-mu-drab.vercel.app";
+  const baseUrl = "https://millatsarker.vercel.app";
 
   return {
     rules: [

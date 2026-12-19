@@ -47,7 +47,7 @@ export default async function Home() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Millat Sarker Himel Portfolio",
-    url: process.env.NEXT_PUBLIC_SITE_URL || "https://millat-portfolio.vercel.app",
+    url: process.env.NEXT_PUBLIC_SITE_URL || "https://millatsarker.vercel.app",
     inLanguage: "en",
   };
 

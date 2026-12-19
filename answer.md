@@ -93,7 +93,7 @@
 
 ## 6. Deployment, domain, analytics, and crawlability
 
-37. Use an environment variable `NEXT_PUBLIC_SITE_URL` (defaulting to a placeholder Vercel URL such as `https://millat-portfolio.vercel.app` until deployed).
+37. Use an environment variable `NEXT_PUBLIC_SITE_URL` (defaulting to a placeholder Vercel URL such as `https://millatsarker.vercel.app` until deployed).
 38. **Vercel hosting only** for now (free `.vercel.app` domain). I may add a custom domain later by updating `NEXT_PUBLIC_SITE_URL`.
 39. **Yes**, include Google Search Console and Bing Webmaster verification meta tag support through both environment variables (`GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`) and Admin SEO settings.
 40. **Vercel Analytics** (`@vercel/analytics`) is sufficient (optional, lightweight, zero cookie banner needed).

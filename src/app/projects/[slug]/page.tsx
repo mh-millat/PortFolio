@@ -69,7 +69,7 @@ async function ProjectDetailContent({ params }: PageProps) {
   const project = portfolioProjects.find((item) => item.slug === slug);
   if (!project) notFound();
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://millat-portfolio.vercel.app";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://millatsarker.vercel.app";
   const defaultProjectSchema = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
