@@ -1,8 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getProjects, getSeoSettings } from "@/lib/portfolio-data";
 
-export const dynamic = "force-dynamic";
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://port-folio-mu-drab.vercel.app";
   let projects: Awaited<ReturnType<typeof getProjects>> = [];
