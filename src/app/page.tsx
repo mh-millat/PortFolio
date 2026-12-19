@@ -42,20 +42,6 @@ export default async function Home() {
   const [profile, projects, skillGroups, experiences, education, seo] = await Promise.all([
     getProfile(), getProjects(), getSkillGroups(), getExperiences(), getEducation(), getSeoSettings(),
   ]);
-  const defaultPersonSchema = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Millat Sarker Himel",
-    alternateName: "MD. MILLAT SARKER HIMEL",
-    jobTitle: "Full-Stack / MERN Stack Developer",
-    url: process.env.NEXT_PUBLIC_SITE_URL || "https://millat-portfolio.vercel.app",
-    address: { "@type": "PostalAddress", addressLocality: "Rangpur", addressCountry: "Bangladesh" },
-    sameAs: [profile.githubUrl, profile.instagramUrl, profile.linkedinUrl].filter(Boolean),
-  };
-  const personSchema =
-    seo?.personJsonLd && typeof seo.personJsonLd === "object"
-      ? { "@context": "https://schema.org", "@type": "Person", ...seo.personJsonLd }
-      : defaultPersonSchema;
   const customJsonLd = seo?.customJsonLd;
   const websiteSchema = {
     "@context": "https://schema.org",
@@ -67,7 +53,6 @@ export default async function Home() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema).replace(/</g, "\\u003c") }} />
       {customJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(customJsonLd).replace(/</g, "\\u003c") }} />}
       <Navbar />
@@ -77,7 +62,7 @@ export default async function Home() {
             <div className="min-w-0 max-[768px]:grid max-[768px]:justify-items-center max-[768px]:text-center">
               <p className="mb-5 w-fit max-w-full break-words rounded-full border border-white/10 bg-[#111827] px-3 py-1.5 font-mono text-[clamp(0.58rem,1.2vw,0.72rem)] text-slate-400">const developer = {"{"} name: &apos;Millat Sarker Himel&apos;, role: &apos;MERN Stack&apos; {"}"};</p>
               <HeroHeadline />
-              <p className="mt-5 max-w-[610px] text-[clamp(0.94rem,1.35vw,1.04rem)] leading-7 text-slate-400 max-[560px]:text-sm max-[560px]:leading-6">Hi, I&apos;m {profile.name} — {profile.role} based in {profile.location}. I craft production-grade, scalable web systems using React, Next.js, Node.js, and MongoDB.</p>
+              <p className="mt-5 max-w-[610px] text-[clamp(0.94rem,1.35vw,1.04rem)] leading-7 text-slate-400 max-[560px]:text-sm max-[560px]:leading-6">I&apos;m Millat Sarker Himel, a full-stack developer in Bangladesh. I build web applications with Next.js and React, backed by Express, MongoDB, and Prisma.</p>
               <div className="mt-6 flex flex-wrap items-center gap-2 max-[768px]:justify-center max-[560px]:grid max-[560px]:w-full max-[560px]:grid-cols-2 max-[560px]:justify-items-center">
                 <a className={`${primaryButton} max-[560px]:col-span-2 max-[560px]:w-full`} href="#projects">View Projects <PortfolioIcon name="arrowRight" /></a>
                 <a className={`${secondaryButton} max-[560px]:col-span-2 max-[560px]:w-full`} href={profile.resumeUrl || "#"} aria-disabled={!profile.resumeUrl || profile.resumeUrl === "#"}>
