@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { Navbar } from "@/components/navbar";
 import { getProfile, getProjects } from "@/lib/portfolio-data";
 
@@ -54,7 +55,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function ProjectDetailPage({ params }: PageProps) {
+export default function ProjectDetailPage({ params }: PageProps) {
+  return (
+    <Suspense fallback={<main className="mx-auto w-full max-w-[1180px] px-3 pt-8 sm:px-4" aria-busy="true"><p className="text-sm text-slate-400">Loading project…</p></main>}>
+      <ProjectDetailContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ProjectDetailContent({ params }: PageProps) {
   const { slug } = await params;
   const [portfolioProjects, profile] = await Promise.all([getProjects(), getProfile()]);
   const project = portfolioProjects.find((item) => item.slug === slug);

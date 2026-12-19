@@ -2,16 +2,44 @@ import { prisma } from "@/lib/db";
 import { education, experiences, profile, projects, skillGroups } from "@/data/seed";
 import { cacheLife, cacheTag } from "next/cache";
 
+type ProjectImageSource = {
+  slug: string;
+  imageUrl?: string | null;
+  ogImage?: string | null;
+  twitterImage?: string | null;
+};
+
+function isValidProjectImageUrl(value: string | null | undefined): value is string {
+  if (!value?.trim()) return false;
+  const imageUrl = value.trim();
+  if (imageUrl.startsWith("/") && !imageUrl.startsWith("//")) return true;
+
+  try {
+    const url = new URL(imageUrl);
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+function withProjectImage<T extends ProjectImageSource>(project: T) {
+  const imageUrl = [project.imageUrl, project.ogImage, project.twitterImage]
+    .find(isValidProjectImageUrl)
+    ?.trim() || (project.slug === "proposai" ? "/images/projects/proposai-og.png" : "");
+
+  return { ...project, imageUrl };
+}
+
 export async function getProjects() {
   "use cache";
   cacheTag("portfolio");
   cacheLife("hours");
-  if (!prisma) return projects;
+  if (!prisma) return projects.map(withProjectImage);
   try {
     const rows = await prisma.project.findMany({ where: { published: true }, orderBy: { order: "asc" } });
-    return rows.length ? rows : projects;
+    return rows.length ? rows.map(withProjectImage) : projects.map(withProjectImage);
   } catch {
-    return projects;
+    return projects.map(withProjectImage);
   }
 }
 
@@ -19,12 +47,12 @@ export async function getAllProjects() {
   "use cache";
   cacheTag("portfolio");
   cacheLife("hours");
-  if (!prisma) return projects;
+  if (!prisma) return projects.map(withProjectImage);
   try {
     const rows = await prisma.project.findMany({ orderBy: { order: "asc" } });
-    return rows.length ? rows : projects;
+    return rows.length ? rows.map(withProjectImage) : projects.map(withProjectImage);
   } catch {
-    return projects;
+    return projects.map(withProjectImage);
   }
 }
 

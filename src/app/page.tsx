@@ -1,4 +1,4 @@
-import { Navbar } from "@/components/navbar";
+﻿import { Navbar } from "@/components/navbar";
 import { ContactForm } from "@/components/contact-form";
 import { Portrait } from "@/components/portrait";
 import { HeroHeadline } from "@/components/hero-headline";
@@ -124,26 +124,40 @@ export default async function Home() {
           <section className={`${pageShell} scroll-mt-7 pt-[76px] pb-2 max-[560px]:pt-[52px]`} id="projects">
             <SectionHeading number="01" title="Featured Projects" subtitle="Selected applications built from interface to deployment" />
             <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {projects.map((project) => (
+              {projects.map((project) => {
+                const imgSrc = project.imageUrl;
+                return (
                 <article className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-white/10 bg-[#111827] shadow-lg shadow-black/15 transition-[transform,border-color] duration-200 hover:-translate-y-1 hover:border-cyan-300/40 motion-reduce:transform-none motion-reduce:transition-none" key={project.slug}>
                   <div className="h-[198px] flex-none border-b border-white/10 bg-[#16202d] px-[18px] pt-5" role="img" aria-label={`${project.name} application preview`}>
                     <div className="h-[177px] overflow-hidden rounded-t-lg border border-slate-300/70 bg-slate-50 shadow-lg shadow-black/30">
-                      <div className="flex h-[25px] items-center gap-2 border-b border-slate-200 bg-white px-2">
-                        <span className="grid size-3.5 flex-none place-items-center rounded text-[0.52rem] font-extrabold text-[#07151b] bg-cyan-300">{project.name.charAt(0)}</span>
-                        <strong className="text-[0.55rem] font-bold text-slate-700">{project.name}</strong>
-                        <span className="ml-auto grid size-4 place-items-center rounded-full bg-slate-100 text-[0.42rem] font-bold text-slate-500">MS</span>
-                      </div>
-                      <div className="grid h-[calc(100%-25px)] grid-cols-[19%_81%]">
-                        <aside className="grid content-start gap-3 border-r border-slate-200 bg-slate-100 px-2 py-3"><b className="mb-1 block h-1 w-4/5 rounded bg-cyan-500" /><i className="block h-1 w-2/3 rounded bg-slate-300" /><i className="block h-1 w-2/3 rounded bg-slate-300" /><i className="block h-1 w-2/3 rounded bg-slate-300" /><i className="block h-1 w-2/3 rounded bg-slate-300" /></aside>
-                        <div className="grid content-start gap-2 bg-slate-50 p-2.5">
-                          <div className="flex justify-between text-[0.5rem] text-slate-500"><b className="text-[0.55rem] text-slate-800">Overview</b><span>•••</span></div>
-                          <div className="grid grid-cols-3 gap-1"><i className="h-6 rounded border border-slate-200 bg-slate-100" /><i className="h-6 rounded border border-slate-200 bg-slate-100" /><i className="h-6 rounded border border-slate-200 bg-slate-100" /></div>
-                          <div className="flex h-10 items-end gap-2 rounded border border-slate-200 bg-white px-2 py-1">
-                            <span className="h-[35%] w-[9%] rounded-t bg-cyan-600" /><span className="h-[52%] w-[9%] rounded-t bg-cyan-600" /><span className="h-[44%] w-[9%] rounded-t bg-cyan-600" /><span className="h-[76%] w-[9%] rounded-t bg-cyan-600" /><span className="h-[61%] w-[9%] rounded-t bg-cyan-600" /><span className="h-[92%] w-[9%] rounded-t bg-cyan-600" />
+                      {imgSrc ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={imgSrc}
+                          alt={`${project.name} preview`}
+                          className="block size-full object-cover transition-transform duration-200 hover:scale-[1.025]"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : (
+                        <>
+                          <div className="flex h-[25px] items-center gap-2 border-b border-slate-200 bg-white px-2">
+                            <span className="grid size-3.5 flex-none place-items-center rounded bg-cyan-300 text-[0.52rem] font-extrabold text-[#07151b]">{project.name.charAt(0)}</span>
+                            <strong className="text-[0.55rem] font-bold text-slate-700">{project.name}</strong>
+                            <span className="ml-auto grid size-4 place-items-center rounded-full bg-slate-100 text-[0.42rem] font-bold text-slate-500">MS</span>
                           </div>
-                          <div className="grid gap-1"><i className="h-1 rounded bg-slate-200" /><i className="h-1 w-5/6 rounded bg-slate-200" /><i className="h-1 w-2/3 rounded bg-slate-200" /></div>
-                        </div>
-                      </div>
+                          <div className="grid h-[calc(100%-25px)] grid-cols-[19%_81%]">
+                            <aside className="grid content-start gap-3 border-r border-slate-200 bg-slate-100 px-2 py-3"><b className="mb-1 block h-1 w-4/5 rounded bg-cyan-500" /><i className="block h-1 w-2/3 rounded bg-slate-300" /><i className="block h-1 w-2/3 rounded bg-slate-300" /><i className="block h-1 w-2/3 rounded bg-slate-300" /><i className="block h-1 w-2/3 rounded bg-slate-300" /></aside>
+                            <div className="grid content-start gap-2 bg-slate-50 p-2.5">
+                              <div className="flex justify-between text-[0.5rem] text-slate-500"><b className="text-[0.55rem] text-slate-800">Overview</b><span>•••</span></div>
+                              <div className="grid grid-cols-3 gap-1"><i className="h-6 rounded border border-slate-200 bg-slate-100" /><i className="h-6 rounded border border-slate-200 bg-slate-100" /><i className="h-6 rounded border border-slate-200 bg-slate-100" /></div>
+                              <div className="flex h-10 items-end gap-2 rounded border border-slate-200 bg-white px-2 py-1">
+                                <span className="h-[35%] w-[9%] rounded-t bg-cyan-600" /><span className="h-[52%] w-[9%] rounded-t bg-cyan-600" /><span className="h-[44%] w-[9%] rounded-t bg-cyan-600" /><span className="h-[76%] w-[9%] rounded-t bg-cyan-600" /><span className="h-[61%] w-[9%] rounded-t bg-cyan-600" /><span className="h-[92%] w-[9%] rounded-t bg-cyan-600" />
+                              </div>
+                            </div>
+                          </div>
+                        </>
+                      )}
                     </div>
                   </div>
                   <div className="flex flex-1 flex-col p-4">
@@ -161,7 +175,8 @@ export default async function Home() {
                     </div>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </section>
         </ScrollReveal>

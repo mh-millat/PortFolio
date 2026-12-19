@@ -1,3 +1,4 @@
+export const instant = false;
 import { requireAdmin } from "@/lib/auth";
 import { AdminShell } from "@/components/admin-shell";
 import { ProjectManager } from "@/components/admin/project-manager";

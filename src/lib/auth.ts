@@ -1,6 +1,6 @@
+import { connection } from "next/server";
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
-import { connection } from "next/server";
 import { compare } from "bcryptjs";
 import { redirect } from "next/navigation";
 
@@ -68,8 +68,10 @@ export async function verifyPassword(password: string) {
 
 export async function getAdminSession() {
   const cookieStore = await cookies();
+  const token = cookieStore.get(SESSION_COOKIE)?.value;
+  if (!token) return null;
   await connection();
-  return verifySessionValue(cookieStore.get(SESSION_COOKIE)?.value);
+  return verifySessionValue(token);
 }
 
 export async function requireAdmin() {
