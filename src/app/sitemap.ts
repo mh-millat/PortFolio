@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
 import { getProjects, getSeoSettings } from "@/lib/portfolio-data";
 
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://port-folio-mu-drab.vercel.app").replace(/\/+$/, "");
+  const baseUrl = "https://port-folio-mu-drab.vercel.app";
   let projects: Awaited<ReturnType<typeof getProjects>> = [];
   let seo: Awaited<ReturnType<typeof getSeoSettings>> = null;
 
@@ -19,11 +21,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: seo?.sitemapPriority ?? 1,
     },
-    ...projects.map((project) => ({
-      url: `${baseUrl}/projects/${project.slug}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
+    ...projects
+      .filter((project) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(project.slug.trim()))
+      .map((project) => ({
+        url: new URL(`/projects/${project.slug.trim()}`, baseUrl).toString(),
+        lastModified: new Date(),
+        changeFrequency: "monthly" as const,
+        priority: 0.8,
+      })),
   ];
 }
