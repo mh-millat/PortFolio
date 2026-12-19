@@ -20,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: seo?.sitemapPriority ?? 1,
     },
     ...projects
-      .filter((project) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(project.slug.trim()))
+      .filter((project) => typeof project.slug === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(project.slug.trim()))
       .map((project) => ({
         url: new URL(`/projects/${project.slug.trim()}`, baseUrl).toString(),
         lastModified: new Date(),
